@@ -1,6 +1,9 @@
 import blockContent from './blockContent'
 import category from './category'
-import post from './post'
+import blog from './blog'
 import author from './author'
+import project from './project'
+import estate_blog from './estate_blog'
+import estate_project from './estate_project'
 
-export const schemaTypes = [post, author, category, blockContent]
+export const schemaTypes = [blog, author, category, blockContent, project, estate_blog, estate_project]

@@ -1,14 +1,20 @@
 import {defineField, defineType} from 'sanity'
 
 export default defineType({
-  name: 'post',
-  title: 'Post',
+  name: 'project',
+  title: 'Project',
   type: 'document',
   fields: [
     defineField({
       name: 'title',
       title: 'Title',
       type: 'string',
+    }),
+    defineField({
+      name: 'featured',
+      title: 'Featured',
+      type: 'boolean',
+      initialValue: false,
     }),
     defineField({
       name: 'slug',
@@ -20,11 +26,16 @@ export default defineType({
       },
     }),
     defineField({
-      name: 'author',
-      title: 'Author',
-      type: 'reference',
-      to: {type: 'author'},
+      name: 'overview',
+      title: 'Overview',
+      type: 'string',
     }),
+    defineField({
+      name: 'client',
+      title: 'Client',
+      type: 'string',
+    }),
+
     defineField({
       name: 'mainImage',
       title: 'Main image',
@@ -33,17 +44,53 @@ export default defineType({
         hotspot: true,
       },
     }),
+
+    defineField({
+      name: 'firstImageShowcase',
+      title: 'First Image Showcase',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
+    }),
+
+    defineField({
+      name: 'secondImageShowcase',
+      title: 'Second Image Showcase',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
+    }),
+
+    defineField({
+      name: 'thirdImageShowcase',
+      title: 'Third Image Showcase',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
+    }),
+
     defineField({
       name: 'categories',
       title: 'Categories',
       type: 'array',
       of: [{type: 'reference', to: {type: 'category'}}],
     }),
+
     defineField({
-      name: 'publishedAt',
-      title: 'Published at',
+      name: 'videoUrl',
+      title: 'Video URL',
+      type: 'url',
+    }),
+
+    defineField({
+      name: 'builtOn',
+      title: 'Built on',
       type: 'datetime',
     }),
+
     defineField({
       name: 'body',
       title: 'Body',
